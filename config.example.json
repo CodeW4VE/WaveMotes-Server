@@ -1,0 +1,6 @@
+{
+  "guild_id": "YOUR_DISCORD_GUILD_ID",
+  "bot_token": "YOUR_BOT_TOKEN",
+  "output_dir": "out",
+  "pack_description": "MineWave Emotes"
+}

@@ -1,0 +1,7 @@
+config.json
+out/
+*.zip
+emote_map.json
+SHA1
+__pycache__/
+*.py[cod]
