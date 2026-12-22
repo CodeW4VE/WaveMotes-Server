@@ -1,18 +1,17 @@
 # WaveMotes-Server
 
-The **server side** of the [WaveMotes](https://github.com/CodeW4VE/WaveMotes) emote system:
-the tooling that makes custom emotes show up for **everyone** on your Minecraft network,
-even vanilla players with no mod, and bridge to and from Discord.
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[WaveMotes](https://github.com/CodeW4VE/WaveMotes) (the client mod) renders emotes for the
-player who has it. This side makes them work for the whole server.
+Scripts that bring your Discord server's emotes to a Minecraft network. Players without mods see them through a resource pack, and players with [WaveChat](https://modrinth.com/mod/wavemotes) receive new ones without updating.
 
-## How the pieces fit
+![Emotes in the Minecraft chat, drawn by the WaveChat mod](docs/img/wavechat-chat.jpg)
+
+## How it works
 
 ```
 Discord guild emojis ──build_pack.py──────► resource pack (PUA font)  ──► every client draws the emote
                      ├─emote_map.json───────► Styled Chat (:name: in-game) ──► everyone sees it, no mod
-                     └─emote_publisher.py──► manifest.json + PNGs ──► WaveMotes mod live-syncs new emotes
+                     └─emote_publisher.py──► manifest.json + PNGs ──► WaveChat mod syncs new emotes
 ChatBridge (Discord bot) ───────────────────► :name: <-> <:name:id> across servers and Discord
 ```
 
@@ -59,7 +58,7 @@ python inject_emoticons.py /path/to/server/config/styled-chat.json out/emote_map
 
 With the resource pack, adding an emote means re-hosting the pack and every
 client re-downloading it (and the pack prompt can annoy people). **`emote_publisher.py`**
-is the lighter path for players who run the [WaveMotes](https://github.com/CodeW4VE/WaveMotes)
+is the lighter path for players who run the [WaveChat](https://modrinth.com/mod/wavemotes)
 mod (2.0+): new server emotes appear on their own, no mod update.
 
 It keeps an **append-only registry** (`emote_registry.json`) keyed by Discord
@@ -86,20 +85,15 @@ with **`sync_pub_to_web.sh`** so the mod can reach
 Animated emojis publish as their first frame (Minecraft bitmap fonts don't
 animate). This path needs no resource-pack prompt: emotes are the mod's job.
 
-## Requirements & notes
+## Requirements
 
-- A **dedicated server or VPS** with file/plugin access. Locked-down shared hosts
-  (Shockbyte, Aternos, etc.) can't host the resource pack or run the bridge.
+- A **dedicated server or VPS** with file/plugin access. Shared hosts
+  cannot serve the resource pack or run the bridge.
 - A Discord **bot token** that is a member of your guild (read emojis).
 - In-game `:name:` needs [Styled Chat](https://modrinth.com/mod/styled-chat) (Fabric server-side).
 - Discord <-> Minecraft needs [ChatBridge](https://github.com/CodeW4VE/ChatBridge).
 - The shipped example values point at MineWave; swap in your own guild and host.
 
-## Questions?
-
-Ask in the [W4VE Discord](https://discord.gg/keyy8As). It's quick, and you're welcome to
-dig into the code.
-
 ## License
 
-[MIT](LICENSE). Part of [CodeW4VE](https://github.com/CodeW4VE).
+[MIT](LICENSE)
