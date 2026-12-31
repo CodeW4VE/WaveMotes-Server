@@ -4,7 +4,7 @@
 
 Scripts that bring your Discord server's emotes to a Minecraft network. Players without mods see them through a resource pack, and players with [WaveChat](https://modrinth.com/mod/wavemotes) receive new ones without updating.
 
-![Emotes in the Minecraft chat, drawn by the WaveChat mod](docs/img/wavechat-chat.jpg)
+![Typing two emotes in the chat, drawn by the WaveChat mod](docs/img/emotes.gif)
 
 ## How it works
 
